@@ -1,0 +1,151 @@
+/* styles.css - Minimal, light, animated, youth-friendly */
+:root{
+  --bg:#fbfbfd;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#6f46ff;
+  --neon:#22ffd6;
+  --glass: rgba(255,255,255,0.7);
+  --shadow: 0 8px 30px rgba(31,41,55,0.06);
+  --radius:16px;
+  --maxw:980px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,var(--bg),#fff);
+  color:#111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:36px 16px;
+}
+
+/* Container */
+.container{
+  width:100%;
+  max-width:var(--maxw);
+}
+
+/* Hero */
+.hero{
+  position:relative;
+  overflow:visible;
+  border-radius:20px;
+  padding:56px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,250,253,0.8));
+  box-shadow: var(--shadow);
+  margin-bottom:24px;
+}
+.hero-inner{position:relative;z-index:2;max-width:60%}
+.hero h1{
+  margin:0 0 8px 0;
+  font-size:40px;
+  letter-spacing:-0.02em;
+  color:var(--accent);
+  background: linear-gradient(90deg,var(--accent), #a78bfa);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.subtitle{
+  margin:0 0 18px 0;
+  color:var(--muted);
+  font-size:15px;
+}
+.btn{
+  display:inline-block;
+  padding:12px 18px;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:600;
+  background:linear-gradient(90deg,var(--accent), #9b8cff);
+  color:white;
+  box-shadow: 0 8px 20px rgba(111,70,255,0.18);
+  transform:translateY(0);
+  transition:transform .22s ease, box-shadow .22s ease;
+}
+.btn:hover{transform:translateY(-4px); box-shadow: 0 18px 40px rgba(111,70,255,0.18)}
+
+/* Decorative blobs (SVG ellipses styled via CSS) */
+.hero-decor{position:absolute; right:0; top:0; width:100%; height:100%; z-index:1; pointer-events:none}
+.blob{filter:blur(26px); opacity:0.85; transform-origin:center; transition:transform 8s ease-in-out}
+.blob.a{fill:#ffd6f0; transform:translateX(-10px) translateY(10px) scale(1);}
+.blob.b{fill:#e9f5ff; transform:translateX(0) translateY(0) scale(1.02);}
+.blob.c{fill:#eafbe9; transform:translateX(10px) translateY(-6px) scale(0.98);}
+
+/* Card sections */
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:22px;
+  margin-bottom:18px;
+  box-shadow: var(--shadow);
+}
+.card h2{margin:0 0 10px 0}
+.grid{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.lead{color:var(--muted); margin-top:0}
+
+/* Neon links */
+.links{list-style:none; padding:0; margin:0}
+.links li{margin:8px 0}
+a.neon{
+  display:inline-block;
+  padding:8px 12px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:600;
+  background:linear-gradient(90deg, rgba(34,255,214,0.06), rgba(111,70,255,0.04));
+  box-shadow: 0 8px 30px rgba(34,255,214,0.06);
+  color:var(--accent);
+  position:relative;
+  transition:transform .12s ease, box-shadow .12s;
+}
+a.neon:focus, a.neon:hover{transform:translateY(-3px); box-shadow: 0 18px 40px rgba(34,255,214,0.08)}
+a.neon::after{
+  content:"";
+  position:absolute;
+  left:6px; right:6px; bottom:-6px;
+  height:4px;
+  background:radial-gradient(circle at 50% 50%, rgba(34,255,214,0.9), transparent 40%);
+  filter:blur(8px);
+  opacity:0;
+  transition:opacity .16s;
+  border-radius:6px;
+}
+a.neon:hover::after{opacity:1}
+
+/* Howto list */
+.howto ol{padding-left:18px}
+
+/* Footer */
+.footer{display:flex; flex-direction:column; gap:6px; align-items:center; justify-content:center; color:var(--muted); font-size:13px; padding:18px 8px}
+.small{font-size:12px; color:#9ca3af}
+
+/* Responsive */
+@media (max-width:880px){
+  .hero-inner{max-width:100%}
+  .grid{grid-template-columns:1fr}
+  .hero{padding:28px}
+  .hero h1{font-size:32px}
+}
+
+/* Subtle floating animation for blobs */
+@keyframes floatA{
+  0%{transform:translateY(0) translateX(0) scale(1)}
+  50%{transform:translateY(-10px) translateX(6px) scale(1.02)}
+  100%{transform:translateY(0) translateX(0) scale(1)}
+}
+@keyframes floatB{
+  0%{transform:translateY(0) translateX(0) scale(1)}
+  50%{transform:translateY(8px) translateX(-10px) scale(0.99)}
+  100%{transform:translateY(0) translateX(0) scale(1)}
+}
+.blob.a{animation:floatA 9s ease-in-out infinite}
+.blob.b{animation:floatB 11s ease-in-out infinite}
+.blob.c{animation:floatA 12s ease-in-out infinite}
